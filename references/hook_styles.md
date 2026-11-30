@@ -92,4 +92,4 @@ Rotate combinations across the 5 ideas so the full output feels varied and human
 - Keep tracked tool, platform, and company names lowercase (`n8n`, `claude`, `mcp`, `openclaw`, `hermes`, `python`, `github`, `docker`, `reddit`, `terraform`).
 - Keep `AI` uppercase (`AI`, never `ai` or `Ai`).
 - Never use Markdown bold, asterisks, backticks, prose dashes, or raw HTML entities inside hooks.
-- Avoid placing digits inside a `Bold Claim` or `Uncomfortable Truth` hook when the same idea already has a `Specific Number` hook, or `scripts/validate_ideas_output.py` will classify both as `specific_number`.
+- Avoid placing digits inside a `Bold Claim` or `Uncomfortable Truth` hook when the same idea already has a `Specific Number` hook, so the 3 hook styles stay distinct and unambiguous.

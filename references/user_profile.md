@@ -13,5 +13,5 @@ This file stores your permanent `linkedin-niche-radar` preferences so you are on
 
 1. Before running a radar scan, the skill checks whether any `{{...}}` placeholder remains above.
 2. If placeholders remain, the skill asks 4 quick onboarding questions once, saves your answers here, and then runs your radar.
-3. On every future run, the skill reads your saved profile directly and passes your core niche keywords to `scripts/validate_ideas_output.py --niche-terms "<comma-separated keywords>"`.
+3. On every future run, the skill reads your saved profile directly and enforces the `>= 3/5` niche-depth quota against your core niche keywords in the pre-output self-audit gate.
 4. Edit this file any time you pivot your niche, audience, or monitored communities.

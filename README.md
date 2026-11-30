@@ -2,14 +2,14 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Agent Skills](https://img.shields.io/badge/Standard-agentskills.io-06B6D4.svg)](https://agentskills.io)
-[![Python 3 stdlib](https://img.shields.io/badge/Python-3%20stdlib-3776AB.svg)](scripts/validate_ideas_output.py)
+[![Pure Prompt | Gemini Chat Ready](https://img.shields.io/badge/Mode-Pure%20Prompt%20%7C%20Gemini%20Chat%20Ready-10B981.svg)](SKILL.md)
 [![skills.sh](https://img.shields.io/badge/skills.sh-linkedin--niche--radar-111827.svg)](https://skills.sh/ameer-agent-dev/linkedin-niche-radar/linkedin-niche-radar)
 
-An open [Agent Skill](https://agentskills.io) (`v2.0.0`) for **48-hour LinkedIn niche research** and **3-style hook mining** across Claude Code, Codex, Gemini CLI, OpenCode, and other [skills.sh](https://skills.sh) clients.
+An open, zero-script [Agent Skill](https://agentskills.io) (`v2.1.0`) for **48-hour LinkedIn niche research** and **3-style hook mining** across Gemini Chat, Claude, ChatGPT, Codex, Gemini CLI, OpenCode, and other [skills.sh](https://skills.sh) clients.
 
 ## Why This Skill Exists
 
-Prompt-only ideation tools routinely recycle weeks-old threads, invent fake first-person metrics, and drift into generic mindset listicles. `linkedin-niche-radar` pairs a strict 48-hour (`D0` / `D-1`) web research workflow with a deterministic Python 3 stdlib validator (`scripts/validate_ideas_output.py`) that enforces exact structure, niche-term depth quotas, hook diversity, lowercase entity hygiene, and zero prose dashes before output is returned.
+Prompt-only ideation tools routinely recycle weeks-old threads, invent fake first-person metrics, and drift into generic mindset listicles. `linkedin-niche-radar` pairs a strict 48-hour (`D0` / `D-1`) web research workflow with a Mandatory Pre-Output Self-Audit Gate enforcing exact structure, niche-term depth quotas, 3-style hook diversity, lowercase entity hygiene, and zero prose dashes before output is returned.
 
 ## One-Command Install
 
@@ -17,7 +17,7 @@ Prompt-only ideation tools routinely recycle weeks-old threads, invent fake firs
 npx skills add ameer-agent-dev/linkedin-niche-radar
 ```
 
-Manual install paths (copy the repository folder into your client's skills directory):
+Manual install paths (copy the repository folder into your client's skills directory, or upload the folder in Gemini Chat):
 
 - **Claude Code**: `~/.claude/skills/linkedin-niche-radar`
 - **Codex**: `~/.codex/skills/linkedin-niche-radar`
@@ -54,29 +54,14 @@ linkedin-niche-radar/
 ├── LICENSE
 ├── .gitignore
 ├── README.md
-├── references/
-│   ├── banned_topics.md
-│   ├── hook_styles.md
-│   ├── niche_sources.md
-│   └── user_profile.md
-└── scripts/
-    └── validate_ideas_output.py
+└── references/
+    ├── banned_topics.md
+    ├── hook_styles.md
+    ├── niche_sources.md
+    └── user_profile.md
 ```
 
-Verified CLI usage (`python3 scripts/validate_ideas_output.py --help`):
-
-```bash
-# Show all supported flags
-python3 scripts/validate_ideas_output.py --help
-
-# Validate candidate ideas against today's 48-hour window
-python3 scripts/validate_ideas_output.py --today 2026-11-27 --file candidate_ideas.txt
-
-# Enforce custom niche keywords and minimum niche-depth quota, emitting JSON
-python3 scripts/validate_ideas_output.py --today 2026-11-27 --niche-terms "kubernetes,terraform,sre,devops" --min-niche 3 --file candidate_ideas.txt --json
-```
-
-Supported flags verified from `--help`: `--file`, `--niche-terms`, `--min-niche` (`--min-agentic`), `--today`, and `--json`.
+**Zero-Script Rigor (Gemini Chat Compatible):** Every output passes a Mandatory Pre-Output Self-Audit Gate checking the exact 5-idea / 7-line raw plain-text shape, `D0`/`D-1` recency cues, `>= 3/5` niche-depth quota, 3 distinct unlabeled hook styles per idea, and zero invented claims without requiring executable scripts.
 
 ## Synthetic Walkthrough
 
@@ -105,12 +90,12 @@ Hook Ideas:
 | # | Skill | Role in Workflow | Install |
 | :--- | :--- | :--- | :--- |
 | 1 | [linkedin-niche-radar](https://github.com/ameer-agent-dev/linkedin-niche-radar) | 48-hour niche research & 3-style hook mining | `npx skills add ameer-agent-dev/linkedin-niche-radar` |
-| 2 | [linkedin-post-engine](https://github.com/ameer-agent-dev/linkedin-post-engine) | Humanized posts, First Comments & C2PA-free visuals | `npx skills add ameer-agent-dev/linkedin-post-engine` |
+| 2 | [linkedin-post-engine](https://github.com/ameer-agent-dev/linkedin-post-engine) | Humanized posts, First Comments & visual specs | `npx skills add ameer-agent-dev/linkedin-post-engine` |
 | 3 | [linkedin-comment-engine](https://github.com/ameer-agent-dev/linkedin-comment-engine) | 6 proof-of-reading comments routed by post type | `npx skills add ameer-agent-dev/linkedin-comment-engine` |
-| 4 | [linkedin-visual-studio](https://github.com/ameer-agent-dev/linkedin-visual-studio) | Deterministic PDF carousels & vector/metric cards | `npx skills add ameer-agent-dev/linkedin-visual-studio` |
+| 4 | [linkedin-visual-studio](https://github.com/ameer-agent-dev/linkedin-visual-studio) | HTML/SVG carousels, vector/metric cards & Thumbnails | `npx skills add ameer-agent-dev/linkedin-visual-studio` |
 | 5 | [linkedin-github-storyteller](https://github.com/ameer-agent-dev/linkedin-github-storyteller) | Commit-verified build-in-public LinkedIn posts | `npx skills add ameer-agent-dev/linkedin-github-storyteller` |
 | 6 | [linkedin-dm-dossier](https://github.com/ameer-agent-dev/linkedin-dm-dossier) | 30-second ICP lead dossier & 3 warm DMs under 45 words | `npx skills add ameer-agent-dev/linkedin-dm-dossier` |
-| 7 | [linkedin-analytics-loop](https://github.com/ameer-agent-dev/linkedin-analytics-loop) | Dwell-time/save analytics & git-apply voice patches | `npx skills add ameer-agent-dev/linkedin-analytics-loop` |
+| 7 | [linkedin-analytics-loop](https://github.com/ameer-agent-dev/linkedin-analytics-loop) | Dwell-time/save analytics & append-block voice patches | `npx skills add ameer-agent-dev/linkedin-analytics-loop` |
 
 ## Maintainer & License
 
